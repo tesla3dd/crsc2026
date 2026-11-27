@@ -235,7 +235,7 @@ function tick(){
   return true;
 }
 if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000); }
-const CATS = [{"id": "msa", "name": "Minisumo Autónomo", "levels": [["Colegial", 15], ["Amateur", 20], ["Profesional", 25]], "unit": "robot"}, {"id": "msrc", "name": "Minisumo RC", "levels": [["Colegial", 15], ["Amateur", 20], ["Profesional", 25]], "unit": "robot"}, {"id": "micro", "name": "Microsumo", "levels": [["Colegial", 15], ["Amateur", 20], ["Profesional", 25]], "unit": "robot"}, {"id": "sl", "name": "Seguidor de Línea", "levels": [["Colegial", 15], ["Amateur", 20], ["Profesional", 25]], "unit": "robot"}, {"id": "soc", "name": "Robot Soccer", "levels": [["Colegial", 15], ["Profesional", 25]], "unit": "equipo de 2 robots"}, {"id": "lv", "name": "Robot Soccer LEGO / VEX", "levels": [["Inferior", 15], ["Superior", 25]], "unit": "equipo de 2 robots"}];
+const CATS = [{"id": "msa", "name": "Minisumo Autónomo", "levels": [["Colegial", 15], ["Amateur", 20], ["Profesional", 25]], "unit": "robot"}, {"id": "msrc", "name": "Minisumo RC", "levels": [["Colegial", 15], ["Amateur", 20], ["Profesional", 25]], "unit": "robot"}, {"id": "micro", "name": "Microsumo", "levels": [["Colegial", 15], ["Profesional", 25]], "unit": "robot"}, {"id": "sl", "name": "Seguidor de Línea", "levels": [["Colegial", 15], ["Profesional", 25]], "unit": "robot"}, {"id": "soc", "name": "Robot Soccer", "levels": [["Colegial", 15], ["Profesional", 25]], "unit": "equipo de 2 robots"}, {"id": "lv", "name": "Robot Soccer LEGO / VEX", "levels": [["Inferior", 15], ["Superior", 25]], "unit": "equipo de 2 robots"}];
 
 const $ = id => document.getElementById(id);
 const money = n => '$' + n.toFixed(0);
