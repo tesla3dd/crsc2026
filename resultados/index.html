@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRSC 2026 · Resultados y Medallero</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f1f;--card:#111a33;--line:#24314f;--txt:#e9eef8;--mut:#9aa6bf;--gold:#f0c04a;--blue:#4f9dff;--red:#ff5a3c;--ok:#3ccf8e}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#16306a55,transparent),radial-gradient(1200px 600px at 110% -10%,#6a1e1655,transparent),var(--bg);color:var(--txt);font:15px/1.4 'Fira Sans',system-ui,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0a0f1fee;backdrop-filter:blur(6px);z-index:5;flex-wrap:wrap}
+header h1{font:28px Anton,sans-serif;margin:0;letter-spacing:1px;background:linear-gradient(#ffe7a3,#e0a43a);-webkit-background-clip:text;color:transparent}
+header .sub{color:var(--mut);font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px}
+nav button{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:7px 11px;border-radius:999px;cursor:pointer;font:600 13px 'Fira Sans'}
+nav button.on{background:var(--gold);color:#1a1205;border-color:var(--gold)}
+nav button .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;background:var(--line)}
+nav button .dot.done{background:var(--ok)}
+main{padding:6px 16px 60px;max-width:1200px;margin:auto}
+h2{font:26px Anton,sans-serif;margin:10px 0 2px;letter-spacing:.5px}
+h3{font:18px Anton,sans-serif;margin:18px 0 6px;color:var(--gold);letter-spacing:.5px}
+.note{color:var(--mut);font-size:13px;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{color:var(--mut);font-weight:600;text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+td{padding:5px 6px;border-bottom:1px solid #1b2642}
+td.n,th.n{text-align:center;width:34px}
+tr.q td:first-child{box-shadow:inset 3px 0 var(--ok)}
+.r small{color:var(--mut);display:block;font-size:11.5px}
+.m{display:grid;grid-template-columns:44px 1fr 54px 12px 54px 1fr;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid #1b2642}
+.m .b{text-align:right}
+.m .id{color:var(--mut);font-size:12px}
+.m.win-a .a,.m.win-b .b{color:var(--ok);font-weight:800}
+input.s{width:54px;padding:6px;border-radius:8px;border:1px solid var(--line);background:#0b1328;color:var(--txt);font:800 16px 'Fira Sans';text-align:center}
+input.t{width:74px}
+select{background:#0b1328;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:5px}
+.tb{grid-column:2/7;font-size:12.5px;color:var(--gold)}
+.pod{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.pod div{border-radius:12px;padding:10px;text-align:center;background:#0b1328;border:1px solid var(--line)}
+.pod b{display:block;font:22px Anton}
+.pod .g{border-color:#f0c04a}.pod .s2{border-color:#c9d3e2}.pod .b3{border-color:#d9935e}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tools button,.tools label{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:8px 12px;border-radius:10px;cursor:pointer;font:600 13px 'Fira Sans'}
+.tools .warn{border-color:#7a2a20;color:#ffb3a3}
+.med td{font-size:16px;padding:9px 8px}
+.med .big{font:24px Anton;color:var(--gold)}
+.med tr:first-child td{background:#f0c04a22}
+.fs{position:fixed;inset:0;background:var(--bg);z-index:20;padding:30px 50px;overflow:auto}
+.fs h1{font:56px Anton;text-align:center;margin:0 0 20px;background:linear-gradient(#ffe7a3,#e0a43a);-webkit-background-clip:text;color:transparent}
+.fs .med td{font-size:26px;padding:12px}.fs .med .big{font-size:36px}
+.over{margin-top:10px;font-size:13px;color:var(--mut)}
+.over select{max-width:100%}
+</style>
+</head>
+<body>
+<header>
+  <h1>CRSC 2026</h1>
+  <div class="sub">Cotopaxi Robot Sumo Challenge · Resultados en vivo y medallero por institución</div>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+const T = [{"key": "MRC-C", "cat": "Minisumo RC", "level": "Colegial", "area": "Dohyo 2", "kind": "sumo", "fmt": "semis", "robots": [{"id": "MRC-C01", "code": "CRSC-002", "team": "LaSalle SmartSquad", "inst": "U.E. La Salle Conocoto", "robot": "Glitch"}, {"id": "MRC-C02", "code": "CRSC-004", "team": "La Salle Latacunga", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Mini Hulk"}, {"id": "MRC-C03", "code": "CRSC-025", "team": "La Salle Ambato", "inst": "U.E. Juan León Mera La Salle (Ambato)", "robot": "ASTA"}, {"id": "MRC-C04", "code": "CRSC-025", "team": "La Salle Ambato", "inst": "U.E. Juan León Mera La Salle (Ambato)", "robot": "Devastador"}, {"id": "MRC-C05", "code": "CRSC-025", "team": "La Salle Ambato", "inst": "U.E. Juan León Mera La Salle (Ambato)", "robot": "Shadow"}, {"id": "MRC-C06", "code": "CRSC-035", "team": "ProviBOT", "inst": "U.E. La Providencia", "robot": "PROVI Predator"}, {"id": "MRC-C07", "code": "CRSC-036", "team": "Nuevo Mundo", "inst": "U.E. Nuevo Mundo", "robot": "Nuevo Mundo RC"}, {"id": "MRC-C08", "code": "CRSC-038", "team": "BoloTech", "inst": "U.E. Bolívar (Ambato)", "robot": "Toro"}, {"id": "MRC-C09", "code": "CRSC-039", "team": "Nastratech", "inst": "Nastratech", "robot": "Nastrito"}, {"id": "MRC-C10", "code": "CRSC-040", "team": "UERA Bots", "inst": "U.E. Rodríguez Albornoz", "robot": "Centauri"}], "groups": [{"name": "A", "ids": ["MRC-C03", "MRC-C06", "MRC-C07", "MRC-C01", "MRC-C10"], "matches": [{"id": "A1", "a": "MRC-C06", "b": "MRC-C10"}, {"id": "A2", "a": "MRC-C07", "b": "MRC-C01"}, {"id": "A3", "a": "MRC-C03", "b": "MRC-C10"}, {"id": "A4", "a": "MRC-C06", "b": "MRC-C07"}, {"id": "A5", "a": "MRC-C03", "b": "MRC-C01"}, {"id": "A6", "a": "MRC-C10", "b": "MRC-C07"}, {"id": "A7", "a": "MRC-C03", "b": "MRC-C07"}, {"id": "A8", "a": "MRC-C01", "b": "MRC-C06"}, {"id": "A9", "a": "MRC-C03", "b": "MRC-C06"}, {"id": "A10", "a": "MRC-C01", "b": "MRC-C10"}]}, {"name": "B", "ids": ["MRC-C04", "MRC-C05", "MRC-C08", "MRC-C02", "MRC-C09"], "matches": [{"id": "B1", "a": "MRC-C05", "b": "MRC-C09"}, {"id": "B2", "a": "MRC-C08", "b": "MRC-C02"}, {"id": "B3", "a": "MRC-C04", "b": "MRC-C09"}, {"id": "B4", "a": "MRC-C05", "b": "MRC-C08"}, {"id": "B5", "a": "MRC-C04", "b": "MRC-C02"}, {"id": "B6", "a": "MRC-C09", "b": "MRC-C08"}, {"id": "B7", "a": "MRC-C04", "b": "MRC-C08"}, {"id": "B8", "a": "MRC-C02", "b": "MRC-C05"}, {"id": "B9", "a": "MRC-C04", "b": "MRC-C05"}, {"id": "B10", "a": "MRC-C02", "b": "MRC-C09"}]}]}, {"key": "MRC-A", "cat": "Minisumo RC", "level": "Amateur", "area": "Dohyo 2", "kind": "sumo", "fmt": "semis", "robots": [{"id": "MRC-A01", "code": "CRSC-003", "team": "Cuy Bot", "inst": "Club CuyBot (Colombia)", "robot": "Cuy Bot"}, {"id": "MRC-A02", "code": "CRSC-004", "team": "La Salle Latacunga", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Mini Hulk"}, {"id": "MRC-A03", "code": "CRSC-018", "team": "Tesla 3D", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Mini Ironman"}, {"id": "MRC-A04", "code": "CRSC-038", "team": "BoloTech", "inst": "U.E. Bolívar (Ambato)", "robot": "Toro"}, {"id": "MRC-A05", "code": "CRSC-041", "team": "Liga de Quito", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "LDU"}, {"id": "MRC-A06", "code": "CRSC-044", "team": "weRobot Academy", "inst": "weRobot Academy", "robot": "Orejitas"}], "groups": [{"name": "A", "ids": ["MRC-A05", "MRC-A04", "MRC-A01"], "matches": [{"id": "A1", "a": "MRC-A04", "b": "MRC-A01"}, {"id": "A2", "a": "MRC-A05", "b": "MRC-A01"}, {"id": "A3", "a": "MRC-A05", "b": "MRC-A04"}]}, {"name": "B", "ids": ["MRC-A03", "MRC-A02", "MRC-A06"], "matches": [{"id": "B1", "a": "MRC-A02", "b": "MRC-A06"}, {"id": "B2", "a": "MRC-A03", "b": "MRC-A06"}, {"id": "B3", "a": "MRC-A03", "b": "MRC-A02"}]}]}, {"key": "MRC-P", "cat": "Minisumo RC", "level": "Profesional", "area": "Dohyo 2", "kind": "sumo", "fmt": "rr", "robots": [{"id": "MRC-P01", "code": "CRSC-003", "team": "Cuy Bot", "inst": "Club CuyBot (Colombia)", "robot": "Cuy Bot"}, {"id": "MRC-P02", "code": "CRSC-019", "team": "FISEIBOT", "inst": "Universidad Técnica de Ambato", "robot": "Yoshi"}, {"id": "MRC-P03", "code": "CRSC-019", "team": "FISEIBOT", "inst": "Universidad Técnica de Ambato", "robot": "JJ"}, {"id": "MRC-P04", "code": "CRSC-043", "team": "Los más capitos", "inst": "ESPOCH", "robot": "Estuardo Heriberto"}, {"id": "MRC-P05", "code": "CRSC-045", "team": "Riobot", "inst": "ESPOCH", "robot": "Catso"}], "groups": [{"name": "", "ids": ["MRC-P04", "MRC-P05", "MRC-P03", "MRC-P02", "MRC-P01"], "matches": [{"id": "G1", "a": "MRC-P05", "b": "MRC-P01"}, {"id": "G2", "a": "MRC-P03", "b": "MRC-P02"}, {"id": "G3", "a": "MRC-P04", "b": "MRC-P01"}, {"id": "G4", "a": "MRC-P05", "b": "MRC-P03"}, {"id": "G5", "a": "MRC-P04", "b": "MRC-P02"}, {"id": "G6", "a": "MRC-P01", "b": "MRC-P03"}, {"id": "G7", "a": "MRC-P04", "b": "MRC-P03"}, {"id": "G8", "a": "MRC-P02", "b": "MRC-P05"}, {"id": "G9", "a": "MRC-P04", "b": "MRC-P05"}, {"id": "G10", "a": "MRC-P02", "b": "MRC-P01"}]}]}, {"key": "MSA-C", "cat": "Minisumo Autónomo", "level": "Colegial", "area": "Dohyo 1", "kind": "sumo", "fmt": "rr", "robots": [{"id": "MSA-C01", "code": "CRSC-004", "team": "La Salle Latacunga", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Mini Batman"}, {"id": "MSA-C02", "code": "CRSC-028", "team": "SANIA", "inst": "Club SANIA", "robot": "San San"}, {"id": "MSA-C03", "code": "CRSC-039", "team": "Nastratech", "inst": "Nastratech", "robot": "Ares"}], "groups": [{"name": "", "ids": ["MSA-C02", "MSA-C01", "MSA-C03"], "matches": [{"id": "G1", "a": "MSA-C01", "b": "MSA-C03"}, {"id": "G2", "a": "MSA-C02", "b": "MSA-C03"}, {"id": "G3", "a": "MSA-C02", "b": "MSA-C01"}]}]}, {"key": "MSA-A", "cat": "Minisumo Autónomo", "level": "Amateur", "area": "Dohyo 1", "kind": "sumo", "fmt": "unico", "robots": [{"id": "MSA-A01", "code": "CRSC-004", "team": "La Salle Latacunga", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Mini Batman"}], "groups": [{"name": "", "ids": ["MSA-A01"], "matches": []}]}, {"key": "MSA-P", "cat": "Minisumo Autónomo", "level": "Profesional", "area": "Dohyo 1", "kind": "sumo", "fmt": "rr", "robots": [{"id": "MSA-P01", "code": "CRSC-018", "team": "Tesla 3D", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Mini Ironman 2.0"}, {"id": "MSA-P02", "code": "CRSC-018", "team": "Tesla 3D", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Mini Venom 2.0"}, {"id": "MSA-P03", "code": "CRSC-035", "team": "ProviBOT", "inst": "U.E. La Providencia", "robot": "PROVI Phantom"}], "groups": [{"name": "", "ids": ["MSA-P01", "MSA-P02", "MSA-P03"], "matches": [{"id": "G1", "a": "MSA-P02", "b": "MSA-P03"}, {"id": "G2", "a": "MSA-P01", "b": "MSA-P03"}, {"id": "G3", "a": "MSA-P01", "b": "MSA-P02"}]}]}, {"key": "MIC-P", "cat": "Microsumo", "level": "Profesional", "area": "Dohyo 3", "kind": "sumo", "fmt": "unico", "robots": [{"id": "MIC-P01", "code": "CRSC-024", "team": "Club de Robótica ESPOCH", "inst": "ESPOCH", "robot": "ATOM"}], "groups": [{"name": "", "ids": ["MIC-P01"], "matches": []}]}, {"key": "SL-C", "cat": "Seguidor de Línea", "level": "Colegial", "area": "Pista", "kind": "tiempo", "fmt": "tiempo", "robots": [{"id": "SL-C01", "code": "CRSC-002", "team": "LaSalle SmartSquad", "inst": "U.E. La Salle Conocoto", "robot": "Bloodgul"}, {"id": "SL-C02", "code": "CRSC-034", "team": "X Robotics", "inst": "X Robotics", "robot": "Comicookies"}, {"id": "SL-C03", "code": "CRSC-036", "team": "Nuevo Mundo", "inst": "U.E. Nuevo Mundo", "robot": "Nuevo Mundo Seguidor"}], "groups": [{"name": "", "ids": ["SL-C02", "SL-C03", "SL-C01"], "matches": []}]}, {"key": "SL-P", "cat": "Seguidor de Línea", "level": "Profesional", "area": "Pista", "kind": "tiempo", "fmt": "tiempo", "robots": [{"id": "SL-P01", "code": "CRSC-003", "team": "Cuy Bot", "inst": "Club CuyBot (Colombia)", "robot": "Cuy Bot"}, {"id": "SL-P02", "code": "CRSC-016", "team": "Dovahkiin", "inst": "ESPOCH", "robot": "Paarthurnax"}, {"id": "SL-P03", "code": "CRSC-019", "team": "FISEIBOT", "inst": "Universidad Técnica de Ambato", "robot": "Fiseibot"}, {"id": "SL-P04", "code": "CRSC-034", "team": "X Robotics", "inst": "X Robotics", "robot": "Skyline"}, {"id": "SL-P05", "code": "CRSC-037", "team": "Vergeltungswaffe 2", "inst": "ESPOCH", "robot": "Vergeltungswaffe 2"}, {"id": "SL-P06", "code": "CRSC-038", "team": "BoloTech", "inst": "U.E. Bolívar (Ambato)", "robot": "Cóndor Centenario"}, {"id": "SL-P07", "code": "CRSC-044", "team": "weRobot Academy", "inst": "weRobot Academy", "robot": "Uranus"}], "groups": [{"name": "", "ids": ["SL-P05", "SL-P02", "SL-P01", "SL-P04", "SL-P03", "SL-P06", "SL-P07"], "matches": []}]}, {"key": "RS-C", "cat": "Robot Soccer", "level": "Colegial", "area": "Cancha 1", "kind": "soccer", "fmt": "cuartos", "robots": [{"id": "RS-C01", "code": "CRSC-006", "team": "Los Lasallistas", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Cuysito y Robotic"}, {"id": "RS-C02", "code": "CRSC-010", "team": "Fénix", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Fénix 1 y Fénix 2"}, {"id": "RS-C03", "code": "CRSC-013", "team": "Doomsday FC", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Bender y Titan"}, {"id": "RS-C04", "code": "CRSC-018", "team": "Tesla 3D", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Titan"}, {"id": "RS-C05", "code": "CRSC-021", "team": "Fuera de línea", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Midi"}, {"id": "RS-C06", "code": "CRSC-025", "team": "La Salle Ambato", "inst": "U.E. Juan León Mera La Salle (Ambato)", "robot": "La Salle FC"}, {"id": "RS-C07", "code": "CRSC-035", "team": "ProviBOT", "inst": "U.E. La Providencia", "robot": "PROVI Strike / PROVI Iron"}, {"id": "RS-C08", "code": "CRSC-035", "team": "ProviBOT", "inst": "U.E. La Providencia", "robot": "PROVI Titan / PROVI Storm"}, {"id": "RS-C09", "code": "CRSC-036", "team": "Nuevo Mundo", "inst": "U.E. Nuevo Mundo", "robot": "Juan y Daniel"}, {"id": "RS-C10", "code": "CRSC-040", "team": "UERA Bots", "inst": "U.E. Rodríguez Albornoz", "robot": "Capitán y Mariscal"}, {"id": "RS-C11", "code": "CRSC-040", "team": "UERA Bots", "inst": "U.E. Rodríguez Albornoz", "robot": "Rayo3 y Zota"}, {"id": "RS-C12", "code": "CRSC-040", "team": "UERA Bots", "inst": "U.E. Rodríguez Albornoz", "robot": "Wall-E y Acora"}, {"id": "RS-C13", "code": "CRSC-040", "team": "UERA Bots", "inst": "U.E. Rodríguez Albornoz", "robot": "Tiger1 y Mata Abuelitas 3000"}, {"id": "RS-C14", "code": "CRSC-042", "team": "Samabotics", "inst": "Liceo Policial Norte", "robot": "Bender y Bonder"}], "groups": [{"name": "A", "ids": ["RS-C01", "RS-C04", "RS-C12", "RS-C09"], "matches": [{"id": "A1", "a": "RS-C01", "b": "RS-C09"}, {"id": "A2", "a": "RS-C04", "b": "RS-C12"}, {"id": "A3", "a": "RS-C01", "b": "RS-C12"}, {"id": "A4", "a": "RS-C09", "b": "RS-C04"}, {"id": "A5", "a": "RS-C01", "b": "RS-C04"}, {"id": "A6", "a": "RS-C12", "b": "RS-C09"}]}, {"name": "B", "ids": ["RS-C02", "RS-C10", "RS-C08"], "matches": [{"id": "B1", "a": "RS-C10", "b": "RS-C08"}, {"id": "B2", "a": "RS-C02", "b": "RS-C08"}, {"id": "B3", "a": "RS-C02", "b": "RS-C10"}]}, {"name": "C", "ids": ["RS-C05", "RS-C11", "RS-C06", "RS-C14"], "matches": [{"id": "C1", "a": "RS-C05", "b": "RS-C14"}, {"id": "C2", "a": "RS-C11", "b": "RS-C06"}, {"id": "C3", "a": "RS-C05", "b": "RS-C06"}, {"id": "C4", "a": "RS-C14", "b": "RS-C11"}, {"id": "C5", "a": "RS-C05", "b": "RS-C11"}, {"id": "C6", "a": "RS-C06", "b": "RS-C14"}]}, {"name": "D", "ids": ["RS-C03", "RS-C13", "RS-C07"], "matches": [{"id": "D1", "a": "RS-C13", "b": "RS-C07"}, {"id": "D2", "a": "RS-C03", "b": "RS-C07"}, {"id": "D3", "a": "RS-C03", "b": "RS-C13"}]}]}, {"key": "RS-P", "cat": "Robot Soccer", "level": "Profesional", "area": "Cancha 2", "kind": "soccer", "fmt": "rr", "robots": [{"id": "RS-P01", "code": "CRSC-003", "team": "Cuy Bot", "inst": "Club CuyBot (Colombia)", "robot": "Cuy Bot"}, {"id": "RS-P02", "code": "CRSC-019", "team": "FISEIBOT", "inst": "Universidad Técnica de Ambato", "robot": "Fiseibot"}, {"id": "RS-P03", "code": "CRSC-030", "team": "Club de Robótica ESPOCH", "inst": "ESPOCH", "robot": "Titan, Rayo y Lustroso"}], "groups": [{"name": "", "ids": ["RS-P03", "RS-P02", "RS-P01"], "matches": [{"id": "G1", "a": "RS-P02", "b": "RS-P01"}, {"id": "G2", "a": "RS-P03", "b": "RS-P01"}, {"id": "G3", "a": "RS-P03", "b": "RS-P02"}]}]}, {"key": "LV-I", "cat": "Robot Soccer LEGO / VEX", "level": "Inferior", "area": "Cancha 1", "kind": "soccer", "fmt": "cuartos", "robots": [{"id": "LV-I01", "code": "CRSC-002", "team": "LaSalle SmartSquad", "inst": "U.E. La Salle Conocoto", "robot": "Atomic y Mogul 2.0"}, {"id": "LV-I02", "code": "CRSC-002", "team": "LaSalle SmartSquad", "inst": "U.E. La Salle Conocoto", "robot": "Tsunami y TidalWave"}, {"id": "LV-I03", "code": "CRSC-007", "team": "La Salle Latacunga", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Los Mini Spiderman"}, {"id": "LV-I04", "code": "CRSC-008", "team": "La Salle Latacunga", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Avengers"}, {"id": "LV-I05", "code": "CRSC-015", "team": "Los Flopas", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Los Flopas"}, {"id": "LV-I06", "code": "CRSC-017", "team": "Iron Warriors", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Titanium y Electro"}, {"id": "LV-I07", "code": "CRSC-023", "team": "Titanes del circuito", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Titanes del circuito"}, {"id": "LV-I08", "code": "CRSC-031", "team": "Los CR7", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Los CR7"}, {"id": "LV-I09", "code": "CRSC-026", "team": "Los Increíbles", "inst": "U.E.P. Francisco Febres Cordero", "robot": "Amelia y Hiro"}, {"id": "LV-I10", "code": "CRSC-027", "team": "Ceberous", "inst": "U.E.P. Francisco Febres Cordero", "robot": "Isaac y Leonel"}, {"id": "LV-I11", "code": "CRSC-029", "team": "Los Gatos", "inst": "U.E.P. Francisco Febres Cordero", "robot": "Astrid y Benjamin"}, {"id": "LV-I12", "code": "CRSC-030", "team": "Los Dragones", "inst": "U.E.P. Francisco Febres Cordero", "robot": "Santiago y Joseph"}], "groups": [{"name": "A", "ids": ["LV-I05", "LV-I04", "LV-I09"], "matches": [{"id": "A1", "a": "LV-I04", "b": "LV-I09"}, {"id": "A2", "a": "LV-I05", "b": "LV-I09"}, {"id": "A3", "a": "LV-I05", "b": "LV-I04"}]}, {"name": "B", "ids": ["LV-I06", "LV-I08", "LV-I11"], "matches": [{"id": "B1", "a": "LV-I08", "b": "LV-I11"}, {"id": "B2", "a": "LV-I06", "b": "LV-I11"}, {"id": "B3", "a": "LV-I06", "b": "LV-I08"}]}, {"name": "C", "ids": ["LV-I07", "LV-I10", "LV-I02"], "matches": [{"id": "C1", "a": "LV-I10", "b": "LV-I02"}, {"id": "C2", "a": "LV-I07", "b": "LV-I02"}, {"id": "C3", "a": "LV-I07", "b": "LV-I10"}]}, {"name": "D", "ids": ["LV-I03", "LV-I12", "LV-I01"], "matches": [{"id": "D1", "a": "LV-I12", "b": "LV-I01"}, {"id": "D2", "a": "LV-I03", "b": "LV-I01"}, {"id": "D3", "a": "LV-I03", "b": "LV-I12"}]}]}, {"key": "LV-S", "cat": "Robot Soccer LEGO / VEX", "level": "Superior", "area": "Cancha 2", "kind": "soccer", "fmt": "cuartos", "robots": [{"id": "LV-S01", "code": "CRSC-005", "team": "Los muertitos", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "UK Furia del 500"}, {"id": "LV-S02", "code": "CRSC-009", "team": "KFC", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "KFC 1 y KFC 2"}, {"id": "LV-S03", "code": "CRSC-011", "team": "Doomsday FC", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Bender y Titan"}, {"id": "LV-S04", "code": "CRSC-014", "team": "La Salle Latacunga", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Deportivo Salchipapa"}, {"id": "LV-S05", "code": "CRSC-020", "team": "Level Up", "inst": "U.E.P. San José La Salle (Latacunga)", "robot": "Thor"}, {"id": "LV-S06", "code": "CRSC-025", "team": "La Salle Ambato", "inst": "U.E. Juan León Mera La Salle (Ambato)", "robot": "Lucky Seven"}, {"id": "LV-S07", "code": "CRSC-025", "team": "La Salle Ambato", "inst": "U.E. Juan León Mera La Salle (Ambato)", "robot": "Mecanostar"}, {"id": "LV-S08", "code": "CRSC-025", "team": "La Salle Ambato", "inst": "U.E. Juan León Mera La Salle (Ambato)", "robot": "Magnetic"}, {"id": "LV-S09", "code": "CRSC-025", "team": "La Salle Ambato", "inst": "U.E. Juan León Mera La Salle (Ambato)", "robot": "Maneskin"}, {"id": "LV-S10", "code": "CRSC-031", "team": "SquadraBots", "inst": "U.E.P. Francisco Febres Cordero", "robot": "Johan y Valentin"}, {"id": "LV-S11", "code": "CRSC-032", "team": "Requiem", "inst": "U.E.P. Francisco Febres Cordero", "robot": "Andrés y Jesús"}, {"id": "LV-S12", "code": "CRSC-033", "team": "RobotGirls", "inst": "U.E.P. Francisco Febres Cordero", "robot": "Martina y Alejandra"}], "groups": [{"name": "A", "ids": ["LV-S01", "LV-S08", "LV-S11"], "matches": [{"id": "A1", "a": "LV-S08", "b": "LV-S11"}, {"id": "A2", "a": "LV-S01", "b": "LV-S11"}, {"id": "A3", "a": "LV-S01", "b": "LV-S08"}]}, {"name": "B", "ids": ["LV-S05", "LV-S09", "LV-S10"], "matches": [{"id": "B1", "a": "LV-S09", "b": "LV-S10"}, {"id": "B2", "a": "LV-S05", "b": "LV-S10"}, {"id": "B3", "a": "LV-S05", "b": "LV-S09"}]}, {"name": "C", "ids": ["LV-S04", "LV-S02", "LV-S07"], "matches": [{"id": "C1", "a": "LV-S02", "b": "LV-S07"}, {"id": "C2", "a": "LV-S04", "b": "LV-S07"}, {"id": "C3", "a": "LV-S04", "b": "LV-S02"}]}, {"name": "D", "ids": ["LV-S03", "LV-S06", "LV-S12"], "matches": [{"id": "D1", "a": "LV-S06", "b": "LV-S12"}, {"id": "D2", "a": "LV-S03", "b": "LV-S12"}, {"id": "D3", "a": "LV-S03", "b": "LV-S06"}]}]}];
+const PTS = [5, 3, 1];
+const KEY = 'crsc2026_resultados_v1';
+let S = load();
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const st = (k) => (S[k] = S[k] || {});
+const R = {}; T.forEach(c => c.robots.forEach(r => R[r.id] = r));
+let view = localStorage.getItem(KEY + '_view') || 'MED';
+
+function num(v){ return v === '' || v === undefined || v === null || isNaN(+v) ? null : +v; }
+function res(c, mid){ const m = st(c.key)[mid] || {}; return {a: num(m.a), b: num(m.b), tb: m.tb || ''}; }
+function winner(c, mid, A, B){ const r = res(c, mid); if (r.a === null || r.b === null || !A || !B) return null;
+  if (r.a > r.b) return A; if (r.b > r.a) return B; return r.tb === 'a' ? A : r.tb === 'b' ? B : null; }
+function loser(c, mid, A, B){ const w = winner(c, mid, A, B); return w ? (w === A ? B : A) : null; }
+
+function table(c, g){
+  const t = {}; g.ids.forEach(i => t[i] = {id: i, pj: 0, pg: 0, pe: 0, pp: 0, f: 0, c: 0, pts: 0});
+  let done = 0;
+  g.matches.forEach(m => { const r = res(c, m.id); if (r.a === null || r.b === null) return; done++;
+    const A = t[m.a], B = t[m.b]; A.pj++; B.pj++; A.f += r.a; A.c += r.b; B.f += r.b; B.c += r.a;
+    if (r.a > r.b){ A.pg++; B.pp++; A.pts += 3; } else if (r.b > r.a){ B.pg++; A.pp++; B.pts += 3; }
+    else { A.pe++; B.pe++; A.pts++; B.pts++; } });
+  const rows = Object.values(t).sort((x, y) => y.pts - x.pts || (y.f - y.c) - (x.f - x.c) || y.f - x.f || x.id.localeCompare(y.id));
+  return {rows, complete: done === g.matches.length};
+}
+function koPairs(c){
+  const gs = c.groups.map(g => table(c, g)); const ready = gs.every(x => x.complete);
+  const pos = (gi, p) => ready ? gs[gi].rows[p].id : null;
+  const P = [];
+  if (c.fmt === 'semis'){
+    P.push({id: 'SF1', n: 'Semifinal 1', a: pos(0, 0), b: pos(1, 1), la: '1.° A', lb: '2.° B'});
+    P.push({id: 'SF2', n: 'Semifinal 2', a: pos(1, 0), b: pos(0, 1), la: '1.° B', lb: '2.° A'});
+  } else {
+    const q = [[0, 1, '1.° A', '2.° B'], [2, 3, '1.° C', '2.° D'], [1, 0, '1.° B', '2.° A'], [3, 2, '1.° D', '2.° C']];
+    q.forEach((x, k) => P.push({id: 'QF' + (k + 1), n: 'Cuartos ' + (k + 1), a: pos(x[0], 0), b: pos(x[1], 1), la: x[2], lb: x[3]}));
+    const w = (id) => { const m = P.find(p => p.id === id); return winner(c, id, m.a, m.b); };
+    P.push({id: 'SF1', n: 'Semifinal 1', a: w('QF1'), b: w('QF2'), la: 'Gan. cuartos 1', lb: 'Gan. cuartos 2'});
+    P.push({id: 'SF2', n: 'Semifinal 2', a: w('QF3'), b: w('QF4'), la: 'Gan. cuartos 3', lb: 'Gan. cuartos 4'});
+  }
+  const s1 = P.find(p => p.id === 'SF1'), s2 = P.find(p => p.id === 'SF2');
+  P.push({id: 'P3', n: '3.er puesto', a: loser(c, 'SF1', s1.a, s1.b), b: loser(c, 'SF2', s2.a, s2.b), la: 'Perd. semi 1', lb: 'Perd. semi 2'});
+  P.push({id: 'F', n: 'FINAL', a: winner(c, 'SF1', s1.a, s1.b), b: winner(c, 'SF2', s2.a, s2.b), la: 'Gan. semi 1', lb: 'Gan. semi 2'});
+  return P;
+}
+function best(c, id){ const v = (st(c.key)[id] || {}).t || []; const n = v.map(num).filter(x => x !== null && x > 0); return n.length ? Math.min(...n) : null; }
+function podium(c){
+  const o = st(c.key).override || [];
+  let p = [null, null, null];
+  if (c.fmt === 'rr'){ const t = table(c, c.groups[0]); if (t.complete) p = t.rows.slice(0, 3).map(r => r.id); }
+  else if (c.fmt === 'tiempo'){ const all = c.robots.map(r => ({id: r.id, b: best(c, r.id)})).filter(x => x.b !== null).sort((x, y) => x.b - y.b);
+    if (st(c.key).cerrado) p = [0, 1, 2].map(i => all[i] ? all[i].id : null); }
+  else if (c.fmt === 'semis' || c.fmt === 'cuartos'){ const P = koPairs(c); const f = P.find(x => x.id === 'F'), t3 = P.find(x => x.id === 'P3');
+    p = [winner(c, 'F', f.a, f.b), loser(c, 'F', f.a, f.b), winner(c, 'P3', t3.a, t3.b)]; }
+  return p.map((x, i) => o[i] || x || null);
+}
+function complete(c){ const p = podium(c); const need = Math.min(3, c.robots.length); return p.slice(0, need).every(Boolean); }
+
+/* ---------- render ---------- */
+function nav(){
+  const n = document.getElementById('nav');
+  n.innerHTML = `<button data-v="MED" class="${view === 'MED' ? 'on' : ''}">🏆 Medallero</button>` +
+    T.map(c => `<button data-v="${c.key}" class="${view === c.key ? 'on' : ''}">${short(c)}<span class="dot ${complete(c) ? 'done' : ''}"></span></button>`).join('');
+  n.querySelectorAll('button').forEach(b => b.onclick = () => { view = b.dataset.v; try{ localStorage.setItem(KEY + '_view', view); }catch(e){} render(); });
+}
+function short(c){ return ({'Minisumo RC': 'MS RC', 'Minisumo Autónomo': 'MS Autónomo', 'Microsumo': 'Microsumo', 'Seguidor de Línea': 'Seguidor', 'Robot Soccer': 'Soccer', 'Robot Soccer LEGO / VEX': 'LEGO/VEX'})[c.cat] + ' · ' + c.level; }
+function rl(id, lab){ if (!id) return `<span class="note">${lab || 'por definir'}</span>`; const r = R[id]; return `<span class="r">${esc(r.robot)}<small>${esc(r.team)} · ${esc(r.inst)}</small></span>`; }
+function esc(s){ return String(s).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[ch]); }
+function matchRow(c, m, A, B, ko, la, lb){
+  const r = res(c, m.id); const w = winner(c, m.id, A, B);
+  const tie = ko && r.a !== null && r.b !== null && r.a === r.b;
+  const dis = (!A || !B) ? 'disabled' : '';
+  return `<div class="m ${w && w === A ? 'win-a' : ''} ${w && w === B ? 'win-b' : ''}">
+    <div class="id">${m.n || m.id}</div><div class="a">${rl(A, la)}</div>
+    <input class="s" ${dis} inputmode="numeric" data-k="${c.key}" data-m="${m.id}" data-s="a" value="${r.a ?? ''}">
+    <div>–</div>
+    <input class="s" ${dis} inputmode="numeric" data-k="${c.key}" data-m="${m.id}" data-s="b" value="${r.b ?? ''}">
+    <div class="b">${rl(B, lb)}</div>
+    ${tie ? `<div class="tb">Empate en eliminatoria · desempate: <select data-k="${c.key}" data-m="${m.id}" data-tb="1">
+      <option value="">elige ganador</option><option value="a" ${r.tb === 'a' ? 'selected' : ''}>${esc(R[A].robot)}</option>
+      <option value="b" ${r.tb === 'b' ? 'selected' : ''}>${esc(R[B].robot)}</option></select></div>` : ''}
+  </div>`;
+}
+function podHTML(c){
+  const p = podium(c);
+  const box = (i, cls, t) => `<div class="${cls}">${t}<b>${p[i] ? esc(R[p[i]].robot) : '—'}</b><span class="note">${p[i] ? esc(R[p[i]].inst) : ''}</span></div>`;
+  const ov = st(c.key).override || [];
+  const opts = (i) => `<option value="">automático</option>` + c.robots.map(r => `<option value="${r.id}" ${ov[i] === r.id ? 'selected' : ''}>${esc(r.robot)} (${esc(r.team)})</option>`).join('');
+  return `<h3>PODIO</h3><div class="pod">${box(0, 'g', '🥇 1.° · 5 pts')}${box(1, 's2', '🥈 2.° · 3 pts')}${box(2, 'b3', '🥉 3.° · 1 pt')}</div>
+  <details class="over"><summary>Corregir podio a mano (solo si el juez lo decide)</summary>
+  ${[0, 1, 2].map(i => `${i + 1}.° <select data-k="${c.key}" data-ov="${i}">${opts(i)}</select>`).join('<br>')}</details>`;
+}
+function catView(c){
+  const fmt = {rr: 'Todos contra todos · el podio sale de la tabla.', semis: '2 grupos · pasan 1.° y 2.° a semifinales cruzadas.',
+    cuartos: '4 grupos · pasan 1.° y 2.° a cuartos de final.', tiempo: 'Contrarreloj · 3 intentos, cuenta el mejor tiempo (segundos).',
+    unico: 'Un solo robot inscrito · define el podio a mano si compite en exhibición.'}[c.fmt];
+  const sc = c.kind === 'sumo' ? 'Marcador = yukos ganados.' : c.kind === 'soccer' ? 'Marcador = goles.' : '';
+  let h = `<h2>${c.cat} · ${c.level}</h2><div class="note">${c.area} · ${c.robots.length} robots · ${fmt} ${sc} Victoria 3 · empate 1 · derrota 0.</div>`;
+  if (c.fmt === 'tiempo'){
+    const rows = c.robots.map(r => ({r, b: best(c, r.id)})).sort((x, y) => (x.b ?? 1e9) - (y.b ?? 1e9));
+    h += `<div class="card"><table><tr><th>Robot</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">Mejor</th></tr>` +
+      rows.map(({r, b}) => { const t = (st(c.key)[r.id] || {}).t || [];
+        return `<tr><td>${rl(r.id)}</td>${[0, 1, 2].map(i => `<td class="n"><input class="s t" inputmode="decimal" data-k="${c.key}" data-t="${r.id}" data-i="${i}" value="${t[i] ?? ''}"></td>`).join('')}<td class="n"><b>${b ?? '—'}</b></td></tr>`; }).join('') +
+      `</table><label class="over"><input type="checkbox" data-k="${c.key}" data-close="1" ${st(c.key).cerrado ? 'checked' : ''}> Terminaron todos los intentos · publicar podio</label></div>`;
+  } else if (c.fmt !== 'unico'){
+    h += `<div class="grid">` + c.groups.map(g => { const t = table(c, g); const q = c.fmt === 'rr' ? 3 : 2;
+      return `<div class="card"><h3>${g.name ? 'GRUPO ' + g.name : 'TABLA'}</h3><table><tr><th>Robot</th><th class="n">PJ</th><th class="n">PG</th><th class="n">PE</th><th class="n">PP</th><th class="n">Dif</th><th class="n">Pts</th></tr>` +
+        t.rows.map((x, i) => `<tr class="${t.complete && i < q ? 'q' : ''}"><td>${rl(x.id)}</td><td class="n">${x.pj}</td><td class="n">${x.pg}</td><td class="n">${x.pe}</td><td class="n">${x.pp}</td><td class="n">${x.f - x.c}</td><td class="n"><b>${x.pts}</b></td></tr>`).join('') +
+        `</table><div style="margin-top:8px">${g.matches.map(m => matchRow(c, m, m.a, m.b, false)).join('')}</div></div>`; }).join('') + `</div>`;
+    if (c.fmt === 'semis' || c.fmt === 'cuartos'){
+      h += `<h3>ELIMINATORIAS</h3><div class="card">` + koPairs(c).map(p => matchRow(c, p, p.a, p.b, true, p.la, p.lb)).join('') +
+        `<div class="note" style="margin-top:6px">Las llaves se llenan solas cuando terminan todos los combates de grupos.</div></div>`;
+    }
+  }
+  return h + podHTML(c);
+}
+function medal(){
+  const M = {};
+  T.forEach(c => { [...new Set(c.robots.map(r => r.inst))].forEach(i => M[i] = M[i] || {i, o: 0, p: 0, b: 0, pts: 0});
+    podium(c).forEach((id, k) => { if (!id) return; const m = M[R[id].inst]; m.pts += PTS[k]; m[['o', 'p', 'b'][k]]++; }); });
+  return Object.values(M).sort((x, y) => y.pts - x.pts || y.o - x.o || y.p - x.p || y.b - x.b || x.i.localeCompare(y.i));
+}
+function medView(full){
+  const rows = medal(); const done = T.filter(complete).length;
+  return `${full ? '<h1>MEDALLERO GENERAL · CRSC 2026</h1>' : `<h2>Medallero general por institución</h2><div class="note">1.° = 5 pts · 2.° = 3 pts · 3.° = 1 pt · ${done}/${T.length} categorías con podio completo. Desempate: más oros.</div>`}
+  <div class="card"><table class="med"><tr><th class="n">#</th><th>Institución</th><th class="n">🥇</th><th class="n">🥈</th><th class="n">🥉</th><th class="n">Puntos</th></tr>` +
+    rows.map((m, i) => `<tr><td class="n">${i + 1}</td><td>${esc(m.i)}</td><td class="n">${m.o}</td><td class="n">${m.p}</td><td class="n">${m.b}</td><td class="n big">${m.pts}</td></tr>`).join('') + `</table></div>` +
+    (full ? '' : `<div class="tools"><button id="fs">📺 Proyectar medallero</button><button id="exp">⬇️ Respaldo (JSON)</button>
+      <label>⬆️ Cargar respaldo<input id="imp" type="file" accept=".json" hidden></label><button id="csv">⬇️ Resultados (CSV)</button>
+      <button id="rst" class="warn">Borrar todo</button></div>
+      <div class="note">Los resultados se guardan en este navegador. Usa siempre el mismo equipo en la mesa de control y descarga un respaldo cada cierto tiempo.</div>`);
+}
+function render(){
+  nav(); const main = document.getElementById('main');
+  main.innerHTML = view === 'MED' ? medView(false) : catView(T.find(c => c.key === view));
+  main.querySelectorAll('input.s').forEach(i => i.onchange = e => { const d = e.target.dataset, s = st(d.k);
+    if (d.t){ s[d.t] = s[d.t] || {t: []}; s[d.t].t[+d.i] = e.target.value.replace(',', '.'); }
+    else { s[d.m] = s[d.m] || {}; s[d.m][d.s] = e.target.value; }
+    save(); render(); });
+  main.querySelectorAll('select[data-tb]').forEach(i => i.onchange = e => { const d = e.target.dataset; st(d.k)[d.m].tb = e.target.value; save(); render(); });
+  main.querySelectorAll('select[data-ov]').forEach(i => i.onchange = e => { const d = e.target.dataset, s = st(d.k); s.override = s.override || []; s.override[+d.ov] = e.target.value; save(); render(); });
+  main.querySelectorAll('input[data-close]').forEach(i => i.onchange = e => { st(e.target.dataset.k).cerrado = e.target.checked; save(); render(); });
+  const $ = id => document.getElementById(id);
+  if ($('fs')) $('fs').onclick = () => { const d = document.createElement('div'); d.className = 'fs'; d.innerHTML = medView(true) + '<p class="note" style="text-align:center">Toca para cerrar</p>';
+    d.onclick = () => { clearInterval(d._t); d.remove(); }; d._t = setInterval(() => { d.innerHTML = medView(true) + '<p class="note" style="text-align:center">Toca para cerrar</p>'; }, 5000);
+    document.body.appendChild(d); if (d.requestFullscreen) d.requestFullscreen().catch(() => {}); };
+  if ($('exp')) $('exp').onclick = () => dl('crsc2026_respaldo_' + new Date().toISOString().slice(11, 16).replace(':', 'h') + '.json', JSON.stringify(S, null, 1), 'application/json');
+  if ($('imp')) $('imp').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try{ S = JSON.parse(t); save(); render(); }catch(err){ alert('Archivo no válido'); } }); };
+  if ($('csv')) $('csv').onclick = () => { let out = 'Categoría;Nivel;Puesto;Robot;Equipo;Institución;Puntos\n';
+    T.forEach(c => podium(c).forEach((id, k) => { if (id) out += [c.cat, c.level, k + 1, R[id].robot, R[id].team, R[id].inst, PTS[k]].join(';') + '\n'; }));
+    out += '\nMedallero\nPuesto;Institución;Oro;Plata;Bronce;Puntos\n'; medal().forEach((m, i) => out += [i + 1, m.i, m.o, m.p, m.b, m.pts].join(';') + '\n');
+    dl('crsc2026_resultados.csv', '﻿' + out, 'text/csv'); };
+  if ($('rst')) $('rst').onclick = () => { if (confirm('¿Borrar TODOS los resultados de este navegador? Descarga antes un respaldo.')){ S = {}; save(); render(); } };
+}
+function dl(name, text, type){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click(); }
+render();
+</script>
+</body>
+</html>
