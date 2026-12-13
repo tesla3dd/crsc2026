@@ -107,7 +107,7 @@ function koPairs(c){
   P.push({id: 'F', n: 'FINAL', a: winner(c, 'SF1', s1.a, s1.b), b: winner(c, 'SF2', s2.a, s2.b), la: 'Gan. semi 1', lb: 'Gan. semi 2'});
   return P;
 }
-function best(c, id){ const v = (st(c.key)[id] || {}).t || []; const n = v.map(num).filter(x => x !== null && x > 0); return n.length ? Math.min(...n) : null; }
+function best(c, id){ const v = ((st(c.key)[id] || {}).t || []).slice(0, 2); const n = v.map(num).filter(x => x !== null && x > 0); return n.length ? Math.min(...n) : null; }
 function podium(c){
   const o = st(c.key).override || [];
   let p = [null, null, null];
@@ -156,16 +156,16 @@ function podHTML(c){
 }
 function catView(c){
   const fmt = {rr: 'Todos contra todos · el podio sale de la tabla.', semis: '2 grupos · pasan 1.° y 2.° a semifinales cruzadas.',
-    cuartos: '4 grupos · pasan 1.° y 2.° a cuartos de final.', tiempo: 'Contrarreloj · 3 intentos, cuenta el mejor tiempo (segundos).',
+    cuartos: '4 grupos · pasan 1.° y 2.° a cuartos de final.', tiempo: 'Contrarreloj · 2 pasadas, cuenta el mejor tiempo (segundos).',
     unico: 'Un solo robot inscrito · define el podio a mano si compite en exhibición.'}[c.fmt];
   const sc = c.kind === 'sumo' ? 'Marcador = yukos ganados.' : c.kind === 'soccer' ? 'Marcador = goles.' : '';
   let h = `<h2>${c.cat} · ${c.level}</h2><div class="note">${c.area} · ${c.robots.length} robots · ${fmt} ${sc} Victoria 3 · empate 1 · derrota 0.</div>`;
   if (c.fmt === 'tiempo'){
     const rows = c.robots.map(r => ({r, b: best(c, r.id)})).sort((x, y) => (x.b ?? 1e9) - (y.b ?? 1e9));
-    h += `<div class="card"><table><tr><th>Robot</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">Mejor</th></tr>` +
+    h += `<div class="card"><table><tr><th>Robot</th><th class="n">1.ª pasada</th><th class="n">2.ª pasada</th><th class="n">Mejor</th></tr>` +
       rows.map(({r, b}) => { const t = (st(c.key)[r.id] || {}).t || [];
-        return `<tr><td>${rl(r.id)}</td>${[0, 1, 2].map(i => `<td class="n"><input class="s t" inputmode="decimal" data-k="${c.key}" data-t="${r.id}" data-i="${i}" value="${t[i] ?? ''}"></td>`).join('')}<td class="n"><b>${b ?? '—'}</b></td></tr>`; }).join('') +
-      `</table><label class="over"><input type="checkbox" data-k="${c.key}" data-close="1" ${st(c.key).cerrado ? 'checked' : ''}> Terminaron todos los intentos · publicar podio</label></div>`;
+        return `<tr><td>${rl(r.id)}</td>${[0, 1].map(i => `<td class="n"><input class="s t" inputmode="decimal" data-k="${c.key}" data-t="${r.id}" data-i="${i}" value="${t[i] ?? ''}"></td>`).join('')}<td class="n"><b>${b ?? '—'}</b></td></tr>`; }).join('') +
+      `</table><label class="over"><input type="checkbox" data-k="${c.key}" data-close="1" ${st(c.key).cerrado ? 'checked' : ''}> Terminaron las 2 pasadas · publicar podio</label></div>`;
   } else if (c.fmt !== 'unico'){
     h += `<div class="grid">` + c.groups.map(g => { const t = table(c, g); const q = c.fmt === 'rr' ? 3 : 2;
       return `<div class="card"><h3>${g.name ? 'GRUPO ' + g.name : 'TABLA'}</h3><table><tr><th>Robot</th><th class="n">PJ</th><th class="n">PG</th><th class="n">PE</th><th class="n">PP</th><th class="n">Dif</th><th class="n">Pts</th></tr>` +
