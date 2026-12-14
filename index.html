@@ -91,6 +91,9 @@ pre.summary{white-space:pre-wrap;font-family:var(--body);font-size:14px;backgrou
 .cd-num{font-family:var(--display);font-size:clamp(30px,8vw,44px);line-height:1;color:var(--gold-2);font-variant-numeric:tabular-nums}
 .cd-lbl{font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .cd-sub{margin:0;color:var(--muted);font-size:14px}
+.cd-msg{margin:0;max-width:560px;font-size:16px;line-height:1.5;text-wrap:balance}
+.cd-msg b{color:var(--gold-2)}
+.cd-ed{font-family:var(--display);font-size:clamp(26px,7vw,36px);letter-spacing:.04em;line-height:1.05;margin:0;background:linear-gradient(180deg,#fff6d8,#f6cf6e 45%,#c9952f);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px}
 .tab{font-family:var(--label);font-weight:700;letter-spacing:.06em;font-size:16px;text-transform:uppercase;padding:12px 10px;border-radius:10px;border:0;background:transparent;color:var(--muted);cursor:pointer;min-height:44px}
 .tab[aria-selected="true"]{color:#1a0f05;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
@@ -132,11 +135,25 @@ footer{color:var(--muted);font-size:14px;text-align:center}
       <p class="sub">Cotopaxi Robot Sumo Challenge<span class="gotv">Guardians of the Volcano</span></p>
     </div>
     <div class="facts">
-      <span class="chip"><b>Sábado 12 de diciembre</b> · 09:00 AM</span>
+      <span class="chip">Segunda edición · <b>Sábado 11 de diciembre de 2027</b></span>
       <span class="chip">Coliseo U.E. San José “La Salle” · Latacunga</span>
-      <span class="chip">Inscripciones extendidas hasta el <b>viernes 11 de diciembre</b></span>
+      <span class="chip">Inscripciones desde el <b>lunes 1 de marzo de 2027</b></span>
     </div>
   </header>
+
+  <section class="countdown" id="countdown" aria-live="polite">
+    <p class="cd-title">¡Nos vemos el próximo año!</p>
+    <p class="cd-ed">Segunda Edición · CRSC 2027</p>
+    <p class="cd-msg">Gracias por hacer de la primera edición un éxito. La <b>Segunda Edición</b> será el <b>sábado 11 de diciembre de 2027</b> en Latacunga. ¡Empieza a preparar tu robot!</p>
+    <p class="cd-title" id="cdTitle">Las inscripciones abren en</p>
+    <div class="cd-grid" id="cdGrid">
+      <div class="cd-box"><span class="cd-num" id="cdD">--</span><span class="cd-lbl">Días</span></div>
+      <div class="cd-box"><span class="cd-num" id="cdH">--</span><span class="cd-lbl">Horas</span></div>
+      <div class="cd-box"><span class="cd-num" id="cdM">--</span><span class="cd-lbl">Minutos</span></div>
+      <div class="cd-box"><span class="cd-num" id="cdS">--</span><span class="cd-lbl">Segundos</span></div>
+    </div>
+    <p class="cd-sub" id="cdSub">Inscripciones desde el lunes 1 de marzo de 2027 (hora de Ecuador)</p>
+  </section>
 
   <nav class="tabs" role="tablist" aria-label="Secciones">
     <button class="tab" role="tab" id="tabEd" aria-controls="panelEd" aria-selected="true">🏆 Primera Edición 2026</button>
@@ -165,17 +182,12 @@ footer{color:var(--muted);font-size:14px;text-align:center}
   </section>
 
   <div id="panelIns" role="tabpanel" aria-labelledby="tabIns" hidden style="display:flex;flex-direction:column;gap:22px">
+    <section class="ed" id="insAviso">
+      <h2>Inscripciones · Segunda Edición</h2>
+      <p class="cd-msg" style="align-self:center">Las inscripciones para la <b>Segunda Edición del CRSC</b> se abren el <b>lunes 1 de marzo de 2027</b>. Aquí encontrarás el formulario, las categorías y los costos.</p>
+      <p class="note">¿Dudas? Escríbenos al <b style="color:var(--fg)">099 699 8513</b>.</p>
+    </section>
 
-  <section class="countdown" id="countdown" aria-live="polite">
-    <p class="cd-title" id="cdTitle">Cierre de inscripciones en</p>
-    <div class="cd-grid" id="cdGrid">
-      <div class="cd-box"><span class="cd-num" id="cdD">--</span><span class="cd-lbl">Días</span></div>
-      <div class="cd-box"><span class="cd-num" id="cdH">--</span><span class="cd-lbl">Horas</span></div>
-      <div class="cd-box"><span class="cd-num" id="cdM">--</span><span class="cd-lbl">Minutos</span></div>
-      <div class="cd-box"><span class="cd-num" id="cdS">--</span><span class="cd-lbl">Segundos</span></div>
-    </div>
-    <p class="cd-sub">¡Plazo extendido! Viernes 11 de diciembre a las 23:59 (hora de Ecuador)</p>
-  </section>
 
   <form id="form" novalidate>
     <div style="display:flex;flex-direction:column;gap:22px">
@@ -271,13 +283,14 @@ footer{color:var(--muted);font-size:14px;text-align:center}
 
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbx9LBGkLV-98kZQSt_kWmBjSC54lc8NyBCFWKBAJIW0lq2r1iWmyaJdYAv9FJ5WB4bw/exec';
-const CIERRE = new Date('2026-12-11T23:59:59-05:00');
+const APERTURA = new Date('2027-03-01T00:00:00-05:00');
+document.getElementById('form').hidden = true;
 function tick(){
-  const ms = CIERRE - new Date();
+  const ms = APERTURA - new Date();
   if (ms <= 0) {
-    document.getElementById('form').hidden = true;
     document.getElementById('cdGrid').hidden = true;
-    document.getElementById('cdTitle').textContent = 'Inscripciones cerradas';
+    document.getElementById('cdTitle').textContent = '¡Inscripciones abiertas para la Segunda Edición!';
+    document.getElementById('cdSub').textContent = 'Escríbenos al 099 699 8513 para inscribir a tu equipo.';
     return false;
   }
   const p = n => String(n).padStart(2, '0');
