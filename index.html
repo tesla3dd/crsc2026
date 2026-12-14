@@ -91,6 +91,31 @@ pre.summary{white-space:pre-wrap;font-family:var(--body);font-size:14px;backgrou
 .cd-num{font-family:var(--display);font-size:clamp(30px,8vw,44px);line-height:1;color:var(--gold-2);font-variant-numeric:tabular-nums}
 .cd-lbl{font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .cd-sub{margin:0;color:var(--muted);font-size:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px}
+.tab{font-family:var(--label);font-weight:700;letter-spacing:.06em;font-size:16px;text-transform:uppercase;padding:12px 10px;border-radius:10px;border:0;background:transparent;color:var(--muted);cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{color:#1a0f05;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+.ed{gap:18px;align-items:stretch;text-align:center;background:radial-gradient(120% 70% at 50% 0%,rgba(233,180,76,.18),transparent 60%),var(--panel)}
+.ed h2{justify-content:center}
+.champ{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 14px;border-radius:12px;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(233,180,76,.14),rgba(233,180,76,.03))}
+.champ .trophy{font-size:44px;line-height:1}
+.champ .k{font-family:var(--label);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-size:14px}
+.champ .name{font-family:var(--display);font-size:clamp(26px,6.4vw,38px);line-height:1.05;letter-spacing:.03em;color:var(--gold-2);text-wrap:balance}
+.champ .city{color:var(--muted);font-size:15px}
+.champ .pts{font-family:var(--display);font-size:46px;line-height:1;color:var(--fg);font-variant-numeric:tabular-nums}
+.champ .pts small{font-family:var(--label);font-size:16px;letter-spacing:.12em;color:var(--muted);margin-left:6px}
+.meds{display:flex;gap:14px;justify-content:center;font-family:var(--label);font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.poster{width:100%;max-width:420px;height:auto;border-radius:12px;border:1px solid var(--line);align-self:center}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin-top:4px}
+.pcol{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.pcol .who{font-family:var(--label);font-weight:700;font-size:clamp(14px,3.6vw,18px);line-height:1.15;text-wrap:balance;overflow-wrap:anywhere}
+.pcol .city{color:var(--muted);font-size:13px}
+.step{width:100%;border-radius:10px 10px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10px;gap:2px;color:#1a0f05}
+.step .pos{font-family:var(--display);font-size:clamp(30px,8vw,44px);line-height:1}
+.step .p{font-family:var(--label);font-weight:700;font-size:15px;letter-spacing:.06em}
+.s1{height:150px;background:linear-gradient(180deg,#ffe7a0,#e9b44c 55%,#b8862c)}
+.s2{height:115px;background:linear-gradient(180deg,#f4f6fb,#c8d0de 55%,#8d97ab)}
+.s3{height:90px;background:linear-gradient(180deg,#ffd6b4,#d68c50 55%,#965528)}
+.ed .note{margin:0;color:var(--muted);font-size:14px}
 footer{color:var(--muted);font-size:14px;text-align:center}
 @media (prefers-reduced-motion:no-preference){.btn{transition:border-color .15s, transform .15s}.btn:active{transform:translateY(1px)}}
 </style>
@@ -112,6 +137,34 @@ footer{color:var(--muted);font-size:14px;text-align:center}
       <span class="chip">Inscripciones extendidas hasta el <b>viernes 11 de diciembre</b></span>
     </div>
   </header>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button class="tab" role="tab" id="tabEd" aria-controls="panelEd" aria-selected="true">🏆 Primera Edición 2026</button>
+    <button class="tab" role="tab" id="tabIns" aria-controls="panelIns" aria-selected="false">Inscripción</button>
+  </nav>
+
+  <section class="ed" id="panelEd" role="tabpanel" aria-labelledby="tabEd">
+    <h2>Primera Edición · CRSC 2026</h2>
+    <p class="note">Resultados oficiales del Cotopaxi Robot Sumo Challenge · sábado 12 de diciembre de 2026 · 13 categorías</p>
+    <div class="champ">
+      <span class="trophy" aria-hidden="true">🏆</span>
+      <span class="k">Campeón general</span>
+      <span class="name">U.E.P. San José “La Salle”</span>
+      <span class="city">Latacunga · Ecuador</span>
+      <span class="pts">33<small>PUNTOS</small></span>
+      <div class="meds"><span>🥇 4</span><span>🥈 3</span><span>🥉 4</span></div>
+    </div>
+    <img class="poster" src="img/campeon-general-2026.jpg" alt="Afiche del campeón general de la primera edición del CRSC 2026: U.E.P. San José La Salle de Latacunga, 33 puntos" loading="lazy" width="864" height="1080">
+    <h2 style="margin-top:6px">Podio del medallero general</h2>
+    <div class="podium">
+      <div class="pcol"><span class="who">ESPOCH</span><span class="city">Riobamba</span><div class="step s2"><span class="pos">2</span><span class="p">18 PTS</span></div></div>
+      <div class="pcol"><span class="who">U.E.P. San José “La Salle”</span><span class="city">Latacunga</span><div class="step s1"><span class="pos">1</span><span class="p">33 PTS</span></div></div>
+      <div class="pcol"><span class="who">Universidad Técnica de Ambato</span><span class="city">Ambato</span><div class="step s3"><span class="pos">3</span><span class="p">14 PTS</span></div></div>
+    </div>
+    <p class="note">Puntaje por categoría: 1.° = 5 pts · 2.° = 3 pts · 3.° = 1 pt. ¡Gracias a todos los equipos, auspiciantes y familias que hicieron posible la primera edición!</p>
+  </section>
+
+  <div id="panelIns" role="tabpanel" aria-labelledby="tabIns" hidden style="display:flex;flex-direction:column;gap:22px">
 
   <section class="countdown" id="countdown" aria-live="polite">
     <p class="cd-title" id="cdTitle">Cierre de inscripciones en</p>
@@ -210,6 +263,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
     </div>
     <p class="hint" style="margin:0">Tu pago queda por verificar; te enviaremos la confirmación a tu correo electrónico. ¿No te llegó la copia? Revisa la carpeta de spam o escríbenos al <b style="color:var(--fg)">099 699 8513</b>.</p>
   </section>
+  </div>
 
   <footer>Organizan: Equipo Tesla 3D · U.E.P. San José “La Salle” Latacunga · Información: 099 699 8513<br>© 2026 Equipo Tesla 3D · Todos los derechos reservados</footer>
 </div>
@@ -238,6 +292,13 @@ if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t); }, 10
 const CATS = [{"id": "msa", "name": "Minisumo Autónomo", "levels": [["Colegial", 15], ["Amateur", 20], ["Profesional", 25]], "unit": "robot"}, {"id": "msrc", "name": "Minisumo RC", "levels": [["Colegial", 15], ["Amateur", 20], ["Profesional", 25]], "unit": "robot"}, {"id": "micro", "name": "Microsumo", "levels": [["Profesional", 25]], "unit": "robot"}, {"id": "sl", "name": "Seguidor de Línea", "levels": [["Colegial", 15], ["Profesional", 25]], "unit": "robot"}, {"id": "soc", "name": "Robot Soccer", "levels": [["Colegial", 15], ["Profesional", 25]], "unit": "equipo de 2 robots"}, {"id": "lv", "name": "Robot Soccer LEGO / VEX", "levels": [["Inferior", 15], ["Superior", 25]], "unit": "equipo de 2 robots"}];
 
 const $ = id => document.getElementById(id);
+(function(){
+  const tabs = [[$('tabEd'), $('panelEd')], [$('tabIns'), $('panelIns')]];
+  function show(i){ tabs.forEach(([t,p],k)=>{ t.setAttribute('aria-selected', k===i); p.hidden = k!==i; }); }
+  tabs.forEach(([t],i)=> t.addEventListener('click', ()=>{ show(i); history.replaceState(null,'', i? '#inscripcion' : '#primera-edicion'); }));
+  if (location.hash === '#inscripcion') show(1);
+})();
+
 const money = n => '$' + n.toFixed(0);
 
 $('priceTable').innerHTML = CATS.map(c =>
